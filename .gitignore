@@ -1,0 +1,22 @@
+# Virtual Environment
+algorithm-class-env/
+.venv/
+venv/
+env/
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.clasprc.json
+.clasprc.json
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# IDE / Editor
+.idea/
+.DS_Store
