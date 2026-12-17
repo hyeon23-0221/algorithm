@@ -11,9 +11,9 @@ on:
 
 env:
   PROJECT_ID: elevated-bonito-510302-u5
-  REGION: asia-northeast3
-  REPOSITORY: algorithm-repo
-  SERVICE_NAME: prim-mst-api
+  REGION: us-central1
+  REPOSITORY: cloud-run-source-deploy
+  SERVICE_NAME: algorithm-last
 
 jobs:
   deploy:
