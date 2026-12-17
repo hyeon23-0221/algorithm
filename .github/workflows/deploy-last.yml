@@ -62,3 +62,14 @@ jobs:
             echo "Health check failed with status $STATUS_CODE"
             exit 1
           fi
+
+      - name: Register URL to GAS Properties
+        if: env.GAS_WEBHOOK_URL != ''
+        env:
+          GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
+        run: |
+          SERVICE_URL="${{ steps.deploy.outputs.url }}"
+          curl -X POST -L \
+            -H "Content-Type: application/json" \
+            -d '{"serviceName": "algorithm-last", "serviceUrl": "'"$SERVICE_URL"'"}' \
+            "$GAS_WEBHOOK_URL"
